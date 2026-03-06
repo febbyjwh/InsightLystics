@@ -7,10 +7,32 @@ import lime
 import lime.lime_tabular
 import plotly.graph_objects as go
 import re
+from PIL import Image
 from utils.session_manager import ensure_interpretation_loaded
+from utils.session_manager import save_prediction
 
 if not ensure_interpretation_loaded():
-    st.warning("Jalankan prediksi dulu.")
+    st.markdown("<br><br><br>", unsafe_allow_html=True)
+
+    outer_col1, outer_col2, outer_col3 = st.columns([1, 2, 1])
+
+    with outer_col2:
+        st.markdown("""
+        <div style="text-align: center;">
+            <h3>Belum Ada Data</h3>
+            <p>
+            Sepertinya kamu belum menjalankan proses prediksi.<br>
+            Silakan klik tombol <b>Prediksi</b> terlebih dahulu.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        img = Image.open("inly-gradasi.png")
+
+        img_col1, img_col2, img_col3 = st.columns([1,2,1])
+        with img_col2:
+            st.image(img, width=500)
+
     st.stop()
 
 pred = st.session_state["prediction_result"]
@@ -444,18 +466,25 @@ with col_l2:
     # Ambil top 3 fitur dari LIME
     for feat_key, val in lime_data_top3:
         st.markdown(f"- {lime_narrative_dynamic(feat_key, val)}")
-                                        
+
+save_prediction({
+    "shap_local_df": shap_local_df,
+    "feature_alias": feature_alias,
+    "feature_category": feature_category,
+    "feature_dimension": feature_dimension,
+    "kategori": kategori,
+    "input_dict": input_dict
+})
+                            
 # SIMPAN DATA UNTUK REKOMENDASI
-st.session_state["shap_local_df"] = shap_local_df
-st.session_state["feature_alias"] = feature_alias
-st.session_state["feature_category"] = feature_category
-st.session_state["feature_dimension"] = feature_dimension
+# st.session_state["shap_local_df"] = shap_local_df
+# st.session_state["feature_alias"] = feature_alias
+# st.session_state["feature_category"] = feature_category
+# st.session_state["feature_dimension"] = feature_dimension
 
-# context bisnis
-st.session_state["kategori"] = kategori
-st.session_state["input_dict"] = input_dict
-
-ensure_interpretation_loaded()
+# # context bisnis
+# st.session_state["kategori"] = kategori
+# st.session_state["input_dict"] = input_dict
 
 # Set session state supaya halaman Rekomendasi tahu data tersedia
 # if st.button("Lihat Rekomendasi"):

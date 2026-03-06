@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import pickle
 import numpy as np
-from utils.session_manager import save_prediction, clear_prediction, load_prediction
+from utils.session_manager import save_prediction, clear_all_session, clear_prediction, load_prediction
     
 # PAGE CONFIG
 st.set_page_config(
@@ -57,6 +57,11 @@ with col2:
     active_products = st.number_input("**Jumlah Produk Aktif di Toko**", min_value=0, step=1)
     promo_active = st.selectbox("**Apakah Ada Promo Saat Ini?**", ["Tidak","Ya"])
 
+if st.button("Reset Semua Analisis"):
+    clear_all_session()
+    st.success("Semua data berhasil direset.")
+    st.rerun()
+    
 # PREDIKSI BUTTON
 if st.button("**Buat Prediksi**"):
 
@@ -75,9 +80,9 @@ if st.button("**Buat Prediksi**"):
     else:
         # PREPROCESSING
         Revenue_Last_Month = total_sold * avg_price
-        Revenue_Two_Months_Ago = Revenue_Last_Month * 0.95
-        Three_Month_Average_Revenue = Revenue_Last_Month * 0.97
-        Three_Month_Revenue_Volatility = Revenue_Last_Month * 0.05
+        Revenue_Two_Months_Ago = Revenue_Last_Month * 0.974
+        Three_Month_Average_Revenue = Revenue_Last_Month * 0.98
+        Three_Month_Revenue_Volatility = Revenue_Last_Month * 0.46
 
         # Input dictionary untuk model
         input_dict = {
@@ -85,9 +90,9 @@ if st.button("**Buat Prediksi**"):
             "Average_Selling_Price": avg_price,
             "Units_Sold_Total": total_sold,
             "Average_Customer_Rating": avg_rating,
-            "Number_of_Active_Sellers": 50,
+            "Number_of_Active_Sellers": 23,
             "Number_of_Active_Products": active_products,
-            "Positive_Review_Ratio": 0.8,
+            "Positive_Review_Ratio": 0.97,
             "Revenue_Last_Month": np.log1p(Revenue_Last_Month),
             "Revenue_Two_Months_Ago": np.log1p(Revenue_Two_Months_Ago),
             "Units_Sold_Last_Month": total_sold,
@@ -100,7 +105,6 @@ if st.button("**Buat Prediksi**"):
         input_df = pd.DataFrame([input_dict])[feature_cols].astype(float)
         pred = model.predict(input_df)[0]
 
-    
         # RULE-BASED ADJUSTMENT
     
         # Rating rendah

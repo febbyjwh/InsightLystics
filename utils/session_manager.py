@@ -4,9 +4,7 @@ import os
 
 CACHE_PATH = "cache/prediction_cache.pkl"
 
-# =====================================================
 # SAVE SESSION (PREDIKSI → INTERPRETASI → REKOMENDASI)
-# =====================================================
 def save_prediction(data: dict):
     """
     Save data ke session + file cache
@@ -38,9 +36,7 @@ def save_prediction(data: dict):
         pickle.dump(existing, f)
 
 
-# =====================================================
 # LOAD SESSION (AUTO FALLBACK FILE)
-# =====================================================
 def load_prediction():
     """
     Load session dari memory atau cache file
@@ -67,29 +63,17 @@ def load_prediction():
     return False
 
 
-# =====================================================
 # LOAD INTERPRETATION (KHUSUS HALAMAN ANALISIS)
-# =====================================================
 def ensure_interpretation_loaded():
-    """
-    Pastikan data interpretasi tersedia:
-    - shap_local_df
-    - feature_category
-    - kategori
-    """
-
-    if "shap_local_df" in st.session_state:
+    # kalau prediksi ada → lanjut
+    if "prediction_result" in st.session_state:
         return True
 
-    if not load_prediction():
-        return False
-
-    return "shap_local_df" in st.session_state
+    # fallback cache
+    return load_prediction()
 
 
-# =====================================================
 # LOAD RECOMMENDATION CONTEXT
-# =====================================================
 def ensure_recommendation_ready():
     """
     Digunakan di halaman rekomendasi
@@ -97,7 +81,7 @@ def ensure_recommendation_ready():
     """
 
     required_keys = [
-        "predictions",
+        "prediction_result",
         "shap_local_df",
         "feature_category",
         "kategori"
@@ -114,9 +98,7 @@ def ensure_recommendation_ready():
     return all(k in st.session_state for k in required_keys)
 
 
-# =====================================================
 # CLEAR CACHE (RESET TOTAL)
-# =====================================================
 def clear_prediction():
     """Reset cache + session"""
 
@@ -145,3 +127,12 @@ def clear_prediction():
 
     for k in keys:
         st.session_state.pop(k, None)
+
+def clear_all_session(cache_file="prediction_cache.pkl"):
+    # clear memory
+    for key in list(st.session_state.keys()):
+        del st.session_state[key]
+
+    # clear file cache
+    if os.path.exists(cache_file):
+        os.remove(cache_file)

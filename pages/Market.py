@@ -71,11 +71,19 @@ if not available_categories:
     st.stop()
 
 # Kolom yang akan dipakai
-cols_to_keep = ["year"] + available_categories if "year" in df_filtered.columns else ["month"] + available_categories
+if "year" in df_filtered.columns:
+    id_var = "year"
+elif "month_str" in df_filtered.columns:
+    id_var = "month_str"
+else:
+    st.error("Format data tidak dikenali")
+    st.stop()
+
+cols_to_keep = [id_var] + available_categories
 df_filtered = df_filtered[cols_to_keep]
 
 # Convert to long format
-id_var = "year" if "year" in df_filtered.columns else "month"
+id_var = id_var
 df_long = df_filtered.melt(id_vars=id_var, var_name="Kategori", value_name="Revenue")
 
 # Hover-only points

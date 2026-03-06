@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from PIL import Image
 from utils.pdf_export import generate_strategy_pdf
 
 from utils.session_manager import ensure_recommendation_ready
@@ -8,7 +9,27 @@ ensure_recommendation_ready()
 required_keys = ["prediction_result", "shap_local_df", "feature_category", "kategori"]
 missing = [k for k in required_keys if k not in st.session_state]
 if missing:
-    st.error(f"Data analisis belum lengkap: {missing}")
+    st.markdown("<br><br><br>", unsafe_allow_html=True)
+
+    col1, col2, col3 = st.columns([1,2,1])
+
+    with col2:
+        st.markdown("""
+        <div style="text-align: center;">
+            <h3>Rekomendasi Belum Tersedia</h3>
+            <p>
+            Untuk menampilkan rekomendasi, sistem perlu hasil forecast dan analisisnya terlebih dahulu.<br>
+            Jalankan analisisnya dulu ya, nanti saran rekomendasi akan muncul di sini.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        img = Image.open("inly-gradasi.png")
+
+        img_col1, img_col2, img_col3 = st.columns([1,2,1])
+        with img_col2:
+            st.image(img, width=360)
+
     st.stop()
 
 # ================================
@@ -173,11 +194,11 @@ def knowledge_based_recommendation(trend, dominant_dims):
 
     # Strategy mode
     if mode == "growth":
-        diagnosis.append("**Fokus Strategi**: percepat pertumbuhan dan memaksimalkan nilai tiap transaksi.")
+        diagnosis.append("Fokus Strategi: percepat pertumbuhan dan memaksimalkan nilai tiap transaksi.")
     elif mode == "defensive":
-        diagnosis.append("**Fokus Strategi**: jaga stabilitas performa dan tingkatkan efisiensi marketing.")
+        diagnosis.append("Fokus Strategi: jaga stabilitas performa dan tingkatkan efisiensi marketing.")
     else:
-        diagnosis.append("**Fokus Strategi**: tetap fleksibel dan eksplorasi channel atau pendekatan baru.")
+        diagnosis.append("Fokus Strategi: tetap fleksibel dan eksplorasi channel atau pendekatan baru.")
 
     strategies = list(set(strategies))
     return diagnosis, strategies, mode
@@ -265,7 +286,7 @@ result = generate_full_recommendation(trend, dominant_dims)
 st.markdown("---")
 st.markdown("## Ringkasan Kondisi Bisnis")
 
-diagnosis_list = result["diagnosis"][:4]  # ambil maksimal 4
+diagnosis_list = result["diagnosis"][:4]
 col1, col2, col3, col4 = st.columns(4)
 
 cols = [col1, col2, col3, col4]
@@ -297,7 +318,7 @@ st.markdown("## Strategi Rekomendasi")
 
 cols = st.columns(3)
 
-for i, strat in enumerate(result["strategies"][:3]):  # max 3
+for i, strat in enumerate(result["strategies"][:3]):
     with cols[i]:
         with st.expander(f"📌 {strat['title']}", expanded=False):
             st.write(f"**Dampak Marketing:** {strat['impact']}")
@@ -319,7 +340,7 @@ st.info(
 )
 
 st.markdown("---")
-st.markdown("## Download Laporan")
+st.markdown("### Download Laporan")
 
 pdf_file = generate_strategy_pdf(
     kategori=kategori,
