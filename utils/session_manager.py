@@ -128,11 +128,14 @@ def clear_prediction():
     for k in keys:
         st.session_state.pop(k, None)
 
-def clear_all_session(cache_file="prediction_cache.pkl"):
-    # clear memory
+def clear_all_session():
+    """Hapus semua session memory + file cache"""
     for key in list(st.session_state.keys()):
         del st.session_state[key]
 
-    # clear file cache
-    if os.path.exists(cache_file):
-        os.remove(cache_file)
+    if os.path.exists(CACHE_PATH):
+        os.remove(CACHE_PATH)
+
+    # Hapus cache Streamlit (jika pakai cache_data atau cache_resource)
+    st.cache_data.clear()
+    st.cache_resource.clear()

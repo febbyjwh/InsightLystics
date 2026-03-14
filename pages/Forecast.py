@@ -57,10 +57,9 @@ with col2:
     active_products = st.number_input("**Jumlah Produk Aktif di Toko**", min_value=0, step=1)
     promo_active = st.selectbox("**Apakah Ada Promo Saat Ini?**", ["Tidak","Ya"])
 
-if st.button("Reset Semua Analisis"):
+if st.button("Reset Analisis"):
     clear_all_session()
-    st.success("Semua data berhasil direset.")
-    st.rerun()
+    st.session_state["start_new_prediction"] = True
     
 # PREDIKSI BUTTON
 if st.button("**Buat Prediksi**"):

@@ -59,6 +59,7 @@ def generate_strategy_pdf(kategori, pred, trend, result):
         rightMargin=25,
         topMargin=28,
         bottomMargin=24,
+        title="Doc Recomendation"
     )
 
     styles = getSampleStyleSheet()
@@ -213,14 +214,14 @@ def generate_strategy_pdf(kategori, pred, trend, result):
 
     section_with_icon(
         "Kondisi Bisnis",
-        result["diagnosis"],
+        result["diagnosis"][:4],
     )
 
     # ================= DAMPAK =================
 
     section_with_icon(
         "Potensi Dampak Marketing",
-        result["marketing_impacts"],
+        result["marketing_impacts"][:3],
     )
 
     # ================= STRATEGI =================
@@ -230,7 +231,7 @@ def generate_strategy_pdf(kategori, pred, trend, result):
         [],
     )
 
-    for i, strat in enumerate(result["strategies"], 1):
+    for i, strat in enumerate(result["strategies"][:3], 1):
 
         elements.append(
             Paragraph(f"<b>{i}. {strat['title']}</b>", body)

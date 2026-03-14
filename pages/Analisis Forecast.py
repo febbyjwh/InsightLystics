@@ -61,6 +61,13 @@ st.markdown(
 # LOAD MODEL
 with open("models/xgb_growth_best.pkl", "rb") as f:
     model = pickle.load(f)
+    
+@st.cache_data
+def load_train_data():
+    df = pd.read_csv("data/split/train_data.csv")
+    return df
+
+train_df = load_train_data()
 
 # FEATURE PREPARATION
 input_df = st.session_state["input_df"]
@@ -243,7 +250,7 @@ def insight_generator(feature_key, feature_value, shap_percent, shap_value, arah
         arah_kontribusi = "belum memberikan pengaruh signifikan"
         tanda = "±"
 
-    persen_fmt = f"{tanda}{abs(shap_percent):.1f}%"
+    persen_fmt = f"{tanda}{abs(shap_value):.2f}%"
 
     if derived:
         return (
@@ -276,48 +283,84 @@ all_features = [
     "Price_Change (%)"
 ]
 
+train_df = train_df[all_features]
+
 # Buat DF lengkap, isi 0 untuk fitur yang bukan input user
-input_df_full = pd.DataFrame({f: 0 for f in all_features}, index=[0])
+input_df_full = train_df.mean().to_frame().T
 for f in user_features:
     input_df_full[f] = input_dict[f]
     
 # Render SHAP Lokal
-shap_local = shap.Explainer(model)(input_df_full)
+explainer_shap = shap.TreeExplainer(
+    model,
+    feature_perturbation="tree_path_dependent"
+)
+
+shap_values = explainer_shap.shap_values(input_df_full)
+
+base_value = explainer_shap.expected_value
+
+# debug
+# pred_normal = model.predict(input_df_full)
+
+# pred_raw = model.predict(
+#     input_df_full,
+#     output_margin=True
+# )
+
+# st.write("Prediksi model:", pred_normal)
+# st.write("Raw prediction:", pred_raw)
+
+# st.write("SHAP reconstruction:", base_value + shap_values[0].sum())
+
+# st.write("Prediksi model:", pred)
+# st.write("Rekonstruksi SHAP:", base_value + shap_values[0].sum())
+
 shap_local_df = pd.DataFrame({
     "feature_key": all_features,
     "Fitur": [feature_alias.get(f, f) for f in all_features],
     "Nilai": [input_df_full[f].values[0] for f in all_features],
-    "Kontribusi": shap_local.values[0]
+    "Kontribusi": shap_values[0]
 })
 
-# Normalisasi kontribusi SHAP ke prediksi final
-total_shap_abs = shap_local_df["Kontribusi"].abs().sum()
-# Hitung % kontribusi relatif terhadap prediksi final
-shap_local_df["Kontribusi_%"] = shap_local_df["Kontribusi"] / total_shap_abs * pred
+shap_local_df["Kontribusi"] = shap_local_df["Kontribusi"].round(3)
 
 # filter hanya fitur input user
-shap_local_df = shap_local_df[shap_local_df['feature_key'].isin(user_features)]
+shap_local_df = shap_local_df[
+    shap_local_df["feature_key"].isin(user_features)
+]
 
 # Top 3 fitur dari input user
-top_features_df = shap_local_df
-top_features = top_features_df.reindex(
-    top_features_df.Kontribusi.abs().sort_values(ascending=False).index
-)["feature_key"].tolist()[:3]
+# Top 3 fitur lokal murni
+top_features = (
+    shap_local_df
+    .sort_values(by="Kontribusi", key=abs, ascending=False)
+    .head(3)["feature_key"]
+    .tolist()
+)
 
 # SHAP GLOBAL
 st.markdown("---")
 st.subheader("Faktor Utama yang Mempengaruhi Pertumbuhan Penjualan")
 
-# Baseline hanya fitur input user
-baseline_df = input_df_full
-shap_global = shap.Explainer(model)(baseline_df)
+# SHAP GLOBAL (pakai data training)
+train_sample = train_df.sample(200, random_state=42)
+
+explainer_global = shap.Explainer(model)
+shap_global = explainer_global(train_sample)
+
 mean_abs_shap = np.abs(shap_global.values).mean(axis=0)
+
 shap_global_df = pd.DataFrame({
     "feature_key": all_features,
     "Fitur": [feature_alias.get(f, f) for f in all_features],
     "Kontribusi": mean_abs_shap
 })
-shap_global_df = shap_global_df[shap_global_df['feature_key'].isin(user_features)]
+
+# filter hanya fitur input user
+shap_global_df = shap_global_df[
+    shap_global_df["feature_key"].isin(user_features)
+]
 
 # Ambil top N fitur input user
 top6_global_df = shap_global_df.sort_values("Kontribusi", ascending=False).head(6)
@@ -415,17 +458,12 @@ with col_l1:
     st.markdown("### Insight Utama Berdasarkan Kondisi Saat Ini")
     for f in top_features:
         val = input_dict[f]
-
         shap_val = shap_local_df.loc[
             shap_local_df["feature_key"] == f, "Kontribusi"
         ].values[0]
-        
-        shap_percent = shap_local_df.loc[
-            shap_local_df["feature_key"] == f, "Kontribusi_%"
-        ].values[0]
 
         st.markdown(
-            f"- {insight_generator(f, val, shap_val, shap_percent, arah_prediksi=trend_text)}"
+            f"- {insight_generator(f, val, shap_val, shap_val, arah_prediksi=trend_text)}"
         )
 
 # ---------- LIME LOKAL FINAL ---------- 
@@ -433,8 +471,11 @@ with col_l2:
     st.markdown("### Dampak Faktor pada setiap kondisi")
 
     # Inisialisasi LIME
+    # Sample data untuk LIME
+    lime_background = train_df.sample(200, random_state=42)
+
     explainer_lime = lime.lime_tabular.LimeTabularExplainer(
-        baseline_df.values,       
+        lime_background.values,
         feature_names=all_features,
         mode="regression"
     )
