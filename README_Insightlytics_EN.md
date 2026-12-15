@@ -74,54 +74,45 @@ decision-making.
 
 ### 1. Dashboard
 
-The main page provides an overview of market performance, transaction
-volume, total sales, historical trends, and the contribution of each
-product category.
+The main page provides an overview of market performance, transaction volume, total sales, historical trends, and the contribution of each product category.
 
-![Insightlytics Dashboard](./Dashboard.png)
+![Insightlytics Dashboard](./image/Dashboard.png)
 
 ### 2. Sales Forecasting
 
-Users can enter current business conditions to generate an estimated
-sales growth prediction for the following month.
+Users can enter current business conditions to generate an estimated sales growth prediction for the following month.
 
-![Sales Forecasting Page](./Forecasting.png)
+![Sales Forecasting Page](./image/Forecasting.png)
 
 ### 3. Forecast Analysis
 
-Presents the forecast summary, trend direction, risk indication, and the
-key factors influencing sales growth.
+Presents the forecast summary, trend direction, risk indication, and key factors influencing sales growth.
 
-![Forecast Analysis](./Analisis_Forecast.png)
+![Forecast Analysis](./image/Analisis_Forecast.png)
 
-The detailed analysis also presents supporting and constraining factors,
-business factor composition, and their impact on the prediction.
+The detailed analysis also presents supporting and constraining factors, business factor composition, and their impact on the prediction.
 
-![Business Condition Analysis](./Analisis_Forecast_Kondisi_Bisnis.png)
+![Business Condition Analysis](./image/Analisis_Forecast_Kondisi_Bisnis.png)
 
 ### 4. Market Analysis
 
-Provides visualizations of historical sales trends by product category
-and year.
+Provides visualizations of historical sales trends by product category and year.
 
-![Market Analysis](./Market.png)
+![Market Analysis](./image/Market.png)
 
-The chart includes hover interactions to display detailed sales values
-for the selected year and product categories.
+The chart includes hover interactions to display detailed sales values for the selected year and product categories.
 
-![Market Chart Details](./Hover_Market.png)
+![Market Chart Details](./image/Hover_Market.png)
 
 ### 5. Digital Marketing Strategy Recommendations
 
-Summarizes business insights and presents prioritized marketing strategy
-recommendations.
+Summarizes business insights and presents prioritized marketing strategy recommendations.
 
-![Digital Marketing Recommendations](./Recomendation.png)
+![Digital Marketing Recommendations](./image/Recommendation.png)
 
-Each recommendation includes its marketing impact, SHAP-based reasoning,
-execution steps, and a practical example.
+Each recommendation includes its marketing impact, SHAP-based reasoning, execution steps, and a practical example.
 
-![Recommendation Strategy Details](./Strategi_Recomendation.png)
+![Recommendation Strategy Details](./image/Strategi_Recommendation.png)
 
 ------------------------------------------------------------------------
 
