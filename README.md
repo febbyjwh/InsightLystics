@@ -122,13 +122,13 @@ The chart includes hover interactions to display detailed sales values for the s
 Summarizes business insights and presents prioritized marketing strategy recommendations.
 
 <p align="center">
-  <img src="./image/Recommendation.png" alt="Digital Marketing Recommendations" width="100%">
+  <img src="./image/Recomendation.png" alt="Digital Marketing Recommendations" width="100%">
 </p>
 
 Each recommendation includes its marketing impact, SHAP-based reasoning, execution steps, and a practical example.
 
 <p align="center">
-  <img src="./image/Strategi_Recommendation.png" alt="Recommendation Strategy Details" width="100%">
+  <img src="./image/Strategi_Recomendation.png" alt="Recommendation Strategy Details" width="100%">
 </p>
 
 ------------------------------------------------------------------------
