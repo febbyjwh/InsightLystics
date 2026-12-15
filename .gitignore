@@ -19,3 +19,11 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Python cache files
+__pycache__/
+*.py[cod]
