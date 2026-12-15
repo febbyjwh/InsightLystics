@@ -70,49 +70,66 @@ decision-making.
 
 ------------------------------------------------------------------------
 
+
 ## Application Preview
 
 ### 1. Dashboard
 
 The main page provides an overview of market performance, transaction volume, total sales, historical trends, and the contribution of each product category.
 
-![Insightlytics Dashboard](./image/Dashboard.png)
+<p align="center">
+  <img src="./image/Dashboard.png" alt="Insightlytics Dashboard" width="100%">
+</p>
 
 ### 2. Sales Forecasting
 
 Users can enter current business conditions to generate an estimated sales growth prediction for the following month.
 
-![Sales Forecasting Page](./image/Forecasting.png)
+<p align="center">
+  <img src="./image/Forecasting.png" alt="Sales Forecasting Page" width="100%">
+</p>
 
 ### 3. Forecast Analysis
 
 Presents the forecast summary, trend direction, risk indication, and key factors influencing sales growth.
 
-![Forecast Analysis](./image/Analisis_Forecast.png)
+<p align="center">
+  <img src="./image/Analisis_Forecast.png" alt="Forecast Analysis" width="100%">
+</p>
 
 The detailed analysis also presents supporting and constraining factors, business factor composition, and their impact on the prediction.
 
-![Business Condition Analysis](./image/Analisis_Forecast_Kondisi_Bisnis.png)
+<p align="center">
+  <img src="./image/Analisis_Forecast_Kondisi_Bisnis.png" alt="Business Condition Analysis" width="100%">
+</p>
 
 ### 4. Market Analysis
 
 Provides visualizations of historical sales trends by product category and year.
 
-![Market Analysis](./image/Market.png)
+<p align="center">
+  <img src="./image/Market.png" alt="Market Analysis" width="100%">
+</p>
 
 The chart includes hover interactions to display detailed sales values for the selected year and product categories.
 
-![Market Chart Details](./image/Hover_Market.png)
+<p align="center">
+  <img src="./image/Hover_Market.png" alt="Market Chart Details" width="100%">
+</p>
 
 ### 5. Digital Marketing Strategy Recommendations
 
 Summarizes business insights and presents prioritized marketing strategy recommendations.
 
-![Digital Marketing Recommendations](./image/Recommendation.png)
+<p align="center">
+  <img src="./image/Recommendation.png" alt="Digital Marketing Recommendations" width="100%">
+</p>
 
 Each recommendation includes its marketing impact, SHAP-based reasoning, execution steps, and a practical example.
 
-![Recommendation Strategy Details](./image/Strategi_Recommendation.png)
+<p align="center">
+  <img src="./image/Strategi_Recommendation.png" alt="Recommendation Strategy Details" width="100%">
+</p>
 
 ------------------------------------------------------------------------
 
