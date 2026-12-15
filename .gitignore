@@ -24,6 +24,21 @@ logs/
 __pycache__/
 *.py[cod]
 
-# Python cache files
+# Python virtual environments
+venv/
+venv312/
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Python virtual environments
+/venv/
+/venv312/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Node modules
+node_modules/
