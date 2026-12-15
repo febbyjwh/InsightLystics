@@ -1,0 +1,10 @@
+{
+  "description": "A web application for viewing and managing project content, providing users with a clear, accessible experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

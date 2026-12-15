@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme { --font-sans: Inter, ui-sans-serif, system-ui, sans-serif; }
+
+@layer base {
+  body { @apply bg-[#f7f9fc] font-sans text-[#17233a] antialiased; }
+  h1 { @apply text-[26px] leading-tight font-bold tracking-tight sm:text-[28px]; }
+  :focus-visible { @apply outline-2 outline-offset-3 outline-blue-600; }
+  button:not(:disabled) { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed border-slate-300 bg-slate-100 text-slate-600; }
+}
+
+@layer components {
+  .nav-item { @apply flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 lg:px-3; }
+  .nav-item[aria-current="page"] { @apply bg-[#eaf2ff] font-semibold text-blue-800; }
+  .panel { @apply min-w-0 rounded-xl border border-[#e2e8f1] bg-white shadow-[0_1px_2px_#18274808]; }
+  .section-title { @apply text-base leading-snug font-semibold tracking-tight; }
+  .iconbox { @apply grid size-9 shrink-0 place-items-center rounded-lg bg-[#eaf2ff] text-blue-800; }
+  .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3.5 text-sm font-semibold; }
+  .primary { @apply border-blue-700 bg-blue-700 text-white hover:bg-blue-800; }
+  .secondary { @apply border-slate-300 bg-white text-[#1e3558] hover:bg-blue-50; }
+  .field { @apply min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-900; }
+  .chip { @apply flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 px-3 text-sm text-slate-800 has-checked:border-blue-300 has-checked:bg-blue-50; }
+  .chip input { @apply size-4 accent-blue-700; }
+  .notice { @apply rounded-lg border border-blue-100 bg-blue-50 p-3 text-sm leading-6 text-blue-950; }
+  .summary-tile { @apply rounded-lg border border-slate-200 bg-slate-50 p-4; }
+  .summary-tile dt { @apply text-sm text-slate-600; }
+  .summary-tile dd { @apply mt-1 text-2xl leading-tight font-bold tabular-nums; }
+  .analysis-table { @apply w-full min-w-[760px] border-collapse text-left text-sm; }
+  .analysis-table thead { @apply bg-slate-50 text-xs tracking-wide text-slate-600 uppercase; }
+  .analysis-table th, .analysis-table td { @apply border-b border-slate-200 px-4 py-3 align-top; }
+  .analysis-table tbody tr:last-child th, .analysis-table tbody tr:last-child td { @apply border-b-0; }
+  .analysis-table tbody th { @apply min-w-44 font-semibold text-slate-800; }
+  .analysis-table td:last-child { @apply min-w-80 leading-6 text-slate-600; }
+  .contribution-value { @apply inline-flex rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700 tabular-nums; }
+  .contribution-value.positive { @apply bg-emerald-50 text-emerald-700; }
+  .contribution-value.negative { @apply bg-rose-50 text-rose-700; }
+}

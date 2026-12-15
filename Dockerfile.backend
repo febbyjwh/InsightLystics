@@ -1,0 +1,33 @@
+
+FROM python:3.12-slim
+
+# Environment Python
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Install library sistem untuk XGBoost
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+
+# Root direktori proyek
+WORKDIR /app
+
+# Salin dependensi
+COPY requirements.txt .
+
+# Install library Python
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    python -m pip install --no-cache-dir -r requirements.txt
+
+# Salin source code proyek
+COPY . /app
+
+# Backend harus berjalan dari folder MarketApi
+WORKDIR /app/MarketApi
+
+# Port FastAPI
+EXPOSE 8000
+
+# Jalankan FastAPI
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

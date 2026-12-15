@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+
+export PYTHONDONTWRITEBYTECODE=1
+exec .cache/figma-make/python312/bin/python .figma/make/serve.py --react

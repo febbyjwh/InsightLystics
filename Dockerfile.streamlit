@@ -1,0 +1,27 @@
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Library sistem untuk XGBoost
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements.txt .
+
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    python -m pip install --no-cache-dir -r requirements.txt
+
+# Salin aplikasi
+COPY . /app
+
+# Port Streamlit
+EXPOSE 8501
+
+# Jalankan dashboard
+CMD ["streamlit", "run", "InsightLystics.py", "--server.address=0.0.0.0", "--server.port=8501"]

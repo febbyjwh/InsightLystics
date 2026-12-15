@@ -1,0 +1,37 @@
+
+# Python virtual environments
+venv/
+venv312/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+.vite/
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Git and editor
+.git/
+.vscode/
+.idea/
+
+# Figma workspace metadata
+.figma/
+
+# Runtime cache (akan menggunakan volume)
+cache/
+
+# Environment secrets
+.env
+.env.*
