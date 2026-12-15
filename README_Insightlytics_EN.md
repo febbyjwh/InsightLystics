@@ -215,7 +215,7 @@ is **Running** before executing the commands.
 Open a terminal and run:
 
 ``` bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/febbyjwh/InsightLystics.git
 cd <YOUR_PROJECT_FOLDER>
 ```
 
